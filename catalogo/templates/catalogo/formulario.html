@@ -1,0 +1,24 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}{{ titulo }} | Voltio{% endblock %}
+
+{% block contenido %}
+<section class="panel formulario-panel">
+    <p class="kicker">Catálogo</p>
+    <h1>{{ titulo }}</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for campo in formulario %}
+        <div class="campo">
+            <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+            {{ campo }}
+            {% for error in campo.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+        {% endfor %}
+        <div class="botonera">
+            <button class="boton boton-principal" type="submit">Guardar</button>
+            <a class="boton boton-secundario" href="{% url 'catalogo:lista' %}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

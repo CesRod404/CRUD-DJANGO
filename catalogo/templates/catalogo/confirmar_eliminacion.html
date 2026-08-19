@@ -1,0 +1,18 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Eliminar | Voltio{% endblock %}
+
+{% block contenido %}
+<section class="panel formulario-panel">
+    <p class="kicker alerta">Acción irreversible</p>
+    <h1>¿Eliminar producto?</h1>
+    <p>Vas a eliminar <strong>{{ producto.nombre }}</strong> del inventario.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="botonera">
+            <button class="boton boton-peligro" type="submit">Sí, eliminar</button>
+            <a class="boton boton-secundario" href="{% url 'catalogo:lista' %}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

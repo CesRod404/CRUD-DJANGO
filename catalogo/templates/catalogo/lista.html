@@ -1,0 +1,45 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Productos | Voltio{% endblock %}
+
+{% block contenido %}
+<section class="cabecera">
+    <div>
+        <p class="kicker">Panel de administración</p>
+        <h1>Productos</h1>
+        <p class="subtitulo">Controla tu inventario sin perder la señal.</p>
+    </div>
+    <a class="boton boton-principal" href="{% url 'catalogo:crear' %}">+ Agregar producto</a>
+</section>
+
+{% if productos %}
+<section class="panel tabla-panel">
+    <table>
+        <thead>
+            <tr><th>Producto</th><th>Marca</th><th>Precio</th><th>Stock</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td><strong>{{ producto.nombre }}</strong></td>
+                <td>{{ producto.marca }}</td>
+                <td>${{ producto.precio }}</td>
+                <td><span class="stock">{{ producto.existencias }} unidades</span></td>
+                <td class="acciones">
+                    <a href="{% url 'catalogo:editar' producto.id %}">Editar</a>
+                    <a class="peligro" href="{% url 'catalogo:eliminar' producto.id %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% else %}
+<section class="panel vacio">
+    <div class="simbolo">⌁</div>
+    <h2>Tu tienda aún está vacía</h2>
+    <p>Crea el primer producto para empezar a usar el CRUD.</p>
+    <a class="boton boton-principal" href="{% url 'catalogo:crear' %}">Crear mi primer producto</a>
+</section>
+{% endif %}
+{% endblock %}
