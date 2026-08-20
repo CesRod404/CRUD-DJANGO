@@ -1,8 +1,10 @@
 from django.db import models
 
+##Clase producto que uso como modelo
+
 
 class Producto(models.Model):
-    """Una fila de la tabla de productos de la tienda."""
+    
 
     nombre = models.CharField(max_length=100)
     marca = models.CharField(max_length=60)

@@ -9,6 +9,9 @@
     --danger: #b52424;
 }
 
+
+/*Estilos con IA*/
+
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: Georgia, 'Times New Roman', serif; }
 .barra-superior { display: flex; align-items: center; justify-content: space-between; padding: 18px max(24px, calc((100vw - 1100px) / 2)); color: #f6f9f2; background: var(--ink); }

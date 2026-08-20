@@ -4,6 +4,8 @@ from .forms import ProductoForm
 from .models import Producto
 
 
+##CRUD definido en views para pasar a la vista en templates de html
+
 def lista_productos(request):
     # "Leer": obtenemos todos los registros de la tabla Producto.
     productos = Producto.objects.all()
